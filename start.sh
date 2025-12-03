@@ -1,11 +1,13 @@
 #!/bin/bash
-# backend/start.sh
+set -e
 
-# Ejecutar migraciones (opcional)
+# Migraciones y seeders
 php artisan migrate --force
+php artisan db:seed --force
 
-# Lanzar simulación en segundo plano
+# Lanzar simulador en segundo plano
 php artisan simular:precios --loop --interval=5 &
 
-# Iniciar Apache
-apache2-foreground
+# Mantener Apache en foreground
+exec php artisan serve --host=0.0.0.0 --port=$PORT
+

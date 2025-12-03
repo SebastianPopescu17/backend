@@ -61,13 +61,14 @@ Route::middleware('auth:sanctum')->group(function () {
     */
     Route::prefix('indicadores')->group(function () {
         Route::get('/', [IndicadorMacroController::class, 'index']);
-        Route::get('/series', [IndicadorMacroController::class, 'series']);
-        Route::get('/kpi', [IndicadorMacroController::class, 'kpi']);
-        Route::get('/compare', [IndicadorMacroController::class, 'compare']);
+       // Route::get('/series', [IndicadorMacroController::class, 'series']);
+       // Route::get('/kpi', [IndicadorMacroController::class, 'kpi']);
+       // Route::get('/compare', [IndicadorMacroController::class, 'compare']);
         Route::get('/paises', [IndicadorMacroController::class, 'paises']);
+        Route::get('/disponibles', [IndicadorMacroController::class, 'disponibles']);
 
     });
-    Route::get('/indicadores/disponibles', [IndicadorMacroController::class, 'disponibles']);
+
 
 
 
@@ -109,10 +110,24 @@ Route::middleware('auth:sanctum')->group(function () {
     | Watchlist
     |--------------------------------------------------------------------------
     */
-    Route::prefix('users/{id}/watchlist')->group(function () {
-        Route::get('/', [WatchlistController::class, 'index']);
-        Route::post('/', [WatchlistController::class, 'store']);
-        Route::delete('/{empresa}', [WatchlistController::class, 'destroy']);
+   Route::prefix('watchlist')->group(function () {
+    Route::get('/', [WatchlistController::class, 'index']);
+    Route::post('/', [WatchlistController::class, 'store']);
+    Route::delete('/{empresa}', [WatchlistController::class, 'destroy']);
+});
+
+    /*
+    |--------------------------------------------------------------------------
+    | Ordenes programadas (compra/venta)
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('ordenes')->group(function () {
+        Route::get('/', [\App\Http\Controllers\OrdenProgramadaController::class, 'index']);
+        Route::post('/', [\App\Http\Controllers\OrdenProgramadaController::class, 'store']);
+        Route::get('/{id}', [\App\Http\Controllers\OrdenProgramadaController::class, 'show']);
+        Route::post('/{id}/cancelar', [\App\Http\Controllers\OrdenProgramadaController::class, 'cancelar']);
+        Route::delete('/{id}', [\App\Http\Controllers\OrdenProgramadaController::class, 'destroy']);
+
     });
 
     /*

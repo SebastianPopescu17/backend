@@ -10,27 +10,29 @@ use Illuminate\Validation\ValidationException;
 class AuthController extends Controller
 {
     public function register(Request $request)
-    {
-        $data = $request->validate([
-            'name' => 'required|string|min:2|max:100',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed'
-        ]);
+{
+    $data = $request->validate([
+        'name' => 'required|string|min:2|max:100',
+        'email' => 'required|email|unique:users,email',
+        'password' => 'required|string|min:8|confirmed'
+    ]);
 
-        $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
-        ]);
+    $user = User::create([
+    'name' => $data['name'],
+    'email' => $data['email'],
+    'password' => Hash::make($data['password']), 
+    'saldo' => 0,
+]);
 
-        $token = $user->createToken('api_token')->plainTextToken;
 
-        return response()->json([
-            'message' => 'Registro correcto',
-            'token' => $token,
-            'user' => ['id'=>$user->id, 'name'=>$user->name, 'email'=>$user->email]
-        ], 201);
-    }
+    $token = $user->createToken('api_token')->plainTextToken;
+
+    return response()->json([
+        'message' => 'Registro correcto',
+        'token' => $token,
+        'user' => ['id'=>$user->id, 'name'=>$user->name, 'email'=>$user->email]
+    ], 201);
+}
 
     public function login(Request $request)
     {
